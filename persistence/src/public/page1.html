@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page 1</title>
+    <script src="page1.js" async></script>
+  </head>
+  <body>
+    <nav>
+      <a href="/page1" class="active">Page 1</a>
+      <a href="/page2">Page 2</a>
+    </nav>
+    <h1>Page 1</h1>
+    <input type="number" id="num1" value="1" />
+    <select id="operand">
+      <option value="+">+</option>
+      <option value="-">-</option>
+      <option value="*">*</option>
+      <option value="/">/</option>
+    </select>
+    <input type="number" id="num2" value="1" />
+    <input type="button" id="calculate" value="=" />
+    <input type="text" id="result" disabled />
+    <div id="history">
+      <h2>History</h2>
+      <input type="button" id="clear-history" value="Clear History" />
+      <ul id="history-list"></ul>
+    </div>
+  </body>
+</html>

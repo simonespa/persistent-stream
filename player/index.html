@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audio Player</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #player {
+            width: 80%;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+
+    <ol id="recent-track"></ol>
+
+    <audio id="audio" controls></audio>
+
+    <ul id="radio-list">
+        <li><a name="bbc_radio_one" href="#">BBC Radio 1</a></li>
+        <li><a name="bbc_radio_one_anthems" href="#">BBC Radio 1 Anthems</a></li>
+        <li><a name="bbc_radio_one_dance" href="#">BBC Radio 1 Dance</a></li>
+        <li><a name="bbc_1xtra" href="#">BBC Radio 1Xtra</a></li>
+        <li><a name="bbc_radio_two" href="#">BBC Radio 2</a></li>
+        <li><a name="bbc_6music" href="#">BBC Radio 6 Music</a></li>
+        <li><a name="bbc_london" href="#">BBC Radio London</a></li>
+        <li><a name="bbc_world_service" href="#">BBC World Service</a></li>
+        <li><a name="bbc_sounds_news" href="#">BBC Live News</a></li>
+    </ul>
+
+    <script src="https://cdn.jsdelivr.net/npm/dashjs/dist/dash.all.min.js"></script>
+    <script>
+        const akamai = 'https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/dash/uk/pc_hd_abr_v2/aks/{SID}.mpd';
+        const cloudfront = 'https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/dash/uk/pc_hd_abr_v2/cfs/{SID}.mpd'
+
+        const recentTracks = 'https://rms.api.bbc.co.uk/v2/services/{SID}/segments/latest';
+
+        const audio = document.getElementById('audio');
+        const player = dashjs.MediaPlayer().create();
+        player.initialize(audio, '', true);
+
+        const radioList = document.getElementById('radio-list');
+
+        radioList.addEventListener('click', async (event) => {
+            const sid = event.target.name;
+            const streamUrl = akamai.replace('{SID}', sid);
+            const recentTracksUrl = recentTracks.replace('{SID}', sid);
+
+            player.initialize(audio, streamUrl, true);
+
+            try {
+                const response = await fetch(recentTracksUrl, {
+                    mode: 'cors',
+                    headers: {
+                        origin: 'bbc.co.uk',
+                        'x-api-key': ''
+                    }
+                });
+                if (response.ok) {
+                    const json = await response.json();
+
+                    const recentTrack = document.getElementById('recent-track');
+                    while (recentTrack.firstChild) {
+                        recentTrack.removeChild(recentTrack.firstChild);
+                    }
+
+                    const documentFragment = document.createDocumentFragment();
+
+                    for (let data of json.data) {
+                        const item = document.createElement('li');
+                        item.textContent = `${data.titles.primary} - ${data.titles.secondary}`;
+                        documentFragment.appendChild(item);
+                    }
+
+                    recentTrack.appendChild(documentFragment)
+                }
+            } catch(error) {
+                console.log(error)
+            }
+
+        });
+    </script>
+
+</body>
+</html>

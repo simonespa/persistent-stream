@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Persistent Player - About</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>About This Application</h1>
+      <p>
+        This page demonstrates a persistent audio player using a Shared Worker.
+      </p>
+      <p>
+        The audio playback is managed by a background process, completely
+        separate from this page's lifecycle. That's why the music you started on
+        the home page is still playing seamlessly.
+      </p>
+      <p>
+        The player controls below are synchronized with the player on the home
+        page via a BroadcastChannel.
+      </p>
+    </main>
+
+    <footer id="persistent-player">
+      <div class="track-info">
+        <span>Now Playing:</span>
+        <span id="track-title">None</span>
+      </div>
+      <div class="controls">
+        <button id="play-pause-btn" data-playing="false">Play</button>
+        <span id="current-time">0:00</span>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Persistent Player - Home</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Available Streams</h1>
+      <p>
+        Click a track to start playback. Navigate to the "About" page and notice
+        the music doesn't stop.
+      </p>
+
+      <div id="track-list">
+        <div class="track">
+          <span>Ambient Chill Groove</span>
+          <button class="play-track-btn" data-src="audio/track1.mp3">
+            Play
+          </button>
+        </div>
+        <div class="track">
+          <span>Uptempo Electronic Beat</span>
+          <button class="play-track-btn" data-src="audio/track2.mp3">
+            Play
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer id="persistent-player">
+      <div class="track-info">
+        <span>Now Playing:</span>
+        <span id="track-title">None</span>
+      </div>
+      <div class="controls">
+        <button id="play-pause-btn" data-playing="false">Play</button>
+        <span id="current-time">0:00</span>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persistent Player - Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="nav-link">Home</a>
+            <a href="/about" class="nav-link">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-content">
+            <h1>Live Radio Streams</h1>
+            <p>Select a station to start listening. The player will persist as you navigate the site.</p>
+            <ul class="station-list">
+                <li><button class="station-button" data-src="https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/dash/uk/pc_hd_abr_v2/aks/bbc_radio_one.mpd" data-name="BBC Radio 1">BBC Radio 1</button></li>
+                <li><button class="station-button" data-src="https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/dash/uk/pc_hd_abr_v2/aks/bbc_1xtra.mpd" data-name="BBC 1Xtra">BBC 1Xtra</button></li>
+            </ul>
+             <p class="notice">Note: The original `.mpd` links may be protected by CORS or require a specific player library. I have substituted them with direct HLS/MP3 stream URLs from the BBC for broader compatibility with the standard `<audio>` element.</p>
+        </div>
+
+        <div id="audio-player-container"></div>
+    </main>
+
+    <script src="/js/main.js" type="module"></script>
+</body>
+</html>

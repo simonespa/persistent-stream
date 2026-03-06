@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home - Persistent Stream</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #fafbfc;
+      color: #222;
+    }
+    .control-area {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 2rem;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 500;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-bottom 0.2s;
+    }
+    nav a.active {
+      color: #1976d2;
+      border-bottom: 2px solid #1976d2;
+    }
+    .audio-player {
+      min-width: 220px;
+      margin-left: 2rem;
+    }
+    main {
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .radio-list {
+      margin-top: 2rem;
+    }
+    .radio-list label {
+      display: block;
+      margin-bottom: 1rem;
+      cursor: pointer;
+    }
+    .radio-list input[type="radio"] {
+      margin-right: 0.5rem;
+    }
+  </style>
+  <script>
+    // Simple radio selection logic for persistent player
+    document.addEventListener('DOMContentLoaded', function() {
+      const radios = document.querySelectorAll('input[name="station"]');
+      const audio = document.getElementById('persistent-player');
+      radios.forEach(radio => {
+        radio.addEventListener('change', function() {
+          audio.src = this.value;
+          audio.play();
+        });
+      });
+      // Set default station
+      const checked = document.querySelector('input[name="station"]:checked');
+      if (checked) audio.src = checked.value;
+    });
+  </script>
+</head>
+<body>
+  <div class="control-area">
+    <nav>
+      <a href="/" class="active">Home</a>
+      <a href="/about">About</a>
+    </nav>
+    <audio id="persistent-player" class="audio-player" controls preload="none">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+  <main>
+    <h1>Welcome to Persistent Stream</h1>
+    <p>This is the homepage served by Express.</p>
+    <section class="radio-list">
+      <h2>Live Radio Stations</h2>
+      <form>
+        <label>
+          <input type="radio" name="station" value="https://npr-ice.streamguys1.com/live.mp3">
+          NPR Live
+        </label>
+        <label>
+          <input type="radio" name="station" value="https://stream.srg-ssr.ch/m/rsj/aacp_96">
+          Swiss Jazz
+        </label>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "persistent-audio-player-dash",
+  "version": "1.0.0",
+  "description": "A web app with a persistent audio player across pages and tabs.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "Simone Spaccarotella <spa.simone@gmail.com>",
+  "license": "ISC",
+  "packageManager": "pnpm@10.12.1",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About - Persistent Stream</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #fafbfc;
+      color: #222;
+    }
+    .control-area {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 2rem;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 500;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-bottom 0.2s;
+    }
+    nav a.active {
+      color: #1976d2;
+      border-bottom: 2px solid #1976d2;
+    }
+    .audio-player {
+      min-width: 220px;
+      margin-left: 2rem;
+    }
+    main {
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .tech-list {
+      margin-top: 1.5rem;
+      padding-left: 1.2rem;
+    }
+  </style>
+  <script>
+    // Set default audio source for about page
+    document.addEventListener('DOMContentLoaded', function() {
+      const audio = document.getElementById('persistent-player');
+      audio.src = "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one";
+    });
+  </script>
+</head>
+<body>
+  <div class="control-area">
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about" class="active">About</a>
+    </nav>
+    <audio id="persistent-player" class="audio-player" controls preload="none">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+  <main>
+    <h1>About Persistent Stream</h1>
+    <p>
+      Persistent Stream is a demo Express server serving static pages with a persistent audio player and a curated navigation experience.
+    </p>
+    <h2>How it's built</h2>
+    <ul class="tech-list">
+      <li>Node.js &amp; Express for backend server</li>
+      <li>HTML5, CSS3 for frontend UI</li>
+      <li>Sticky control area for persistent navigation and audio playback</li>
+      <li>Responsive design for desktop and mobile</li>
+      <li>Live radio streaming via the <code>&lt;audio&gt;</code> element</li>
+    </ul>
+    <h2>Technology Used</h2>
+    <ul class="tech-list">
+      <li>Express.js</li>
+      <li>Vanilla JavaScript</li>
+      <li>HTML5 Audio API</li>
+      <li>Modern CSS</li>
+    </ul>
+  </main>
+</body>
+</html>

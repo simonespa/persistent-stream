@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radio Player</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+
+      #player-container {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      #background-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(20px);
+        z-index: -1;
+        opacity: 0.6;
+        transition: opacity 0.5s ease;
+      }
+
+      #player-info {
+        z-index: 1;
+        padding: 20px;
+        max-width: 800px;
+        width: 90%;
+        text-align: center;
+      }
+
+      #player-title {
+        font-size: 2em;
+        margin-bottom: 10px;
+      }
+
+      #player-description {
+        font-size: 1em;
+        margin-bottom: 20px;
+      }
+
+      #player-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      #player-controls button {
+        background: none;
+        border: none;
+        color: #e0e0e0;
+        font-size: 1.5em;
+        margin: 0 10px;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+
+      #player-controls button:hover {
+        color: #bb86fc;
+      }
+
+      #player-wave {
+        width: 100%;
+        height: 50px;
+        background: linear-gradient(to right, #bb86fc, #29b6f6);
+        mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 C 20 10, 40 0, 60 5, 80 10, 100 5 Z" fill="black"/></svg>');
+        mask-repeat: repeat-x;
+        animation: wave 4s linear infinite;
+      }
+
+      @keyframes wave {
+        0% {
+          mask-position: 0 0;
+        }
+        100% {
+          mask-position: -100% 0;
+        }
+      }
+
+      #station-list,
+      #recent-tracks {
+        background-color: #1e1e1e;
+        padding: 20px;
+        margin: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        max-width: 400px;
+        width: 90%;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+
+      #station-list h2,
+      #recent-tracks h2 {
+        margin-bottom: 10px;
+      }
+
+      #station-list ul,
+      #recent-tracks ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      #station-list li,
+      #recent-tracks li {
+        padding: 10px;
+        border-bottom: 1px solid #333;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      #station-list li:last-child,
+      #recent-tracks li:last-child {
+        border-bottom: none;
+      }
+
+      #station-list li:hover,
+      #recent-tracks li:hover {
+        background-color: #333;
+      }
+
+      #live-edge-button {
+        background: none;
+        border: none;
+        color: #e0e0e0;
+        font-size: 1em;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        margin-top: 10px;
+      }
+
+      #live-edge-button:hover {
+        color: #bb86fc;
+      }
+
+      #station-list,
+      #recent-tracks {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      #station-list.show,
+      #recent-tracks.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="player-container">
+      <img
+        id="background-image"
+        src="placeholder-image.jpg"
+        alt=""
+        aria-hidden="true"
+      />
+      <div id="player-info">
+        <h1 id="player-title">StreamIt</h1>
+        <p id="player-description">The audio streaming app</p>
+        <div id="player-controls">
+          <button aria-label="Skip Back" id="skip-back">⏮️</button>
+          <audio id="player" controls aria-label="Radio Player"></audio>
+          <button aria-label="Skip Forward" id="skip-forward">⏭️</button>
+        </div>
+        <div id="player-wave"></div>
+        <button id="live-edge-button" style="display: none">
+          Go to Live Edge
+        </button>
+      </div>
+    </div>
+
+    <div id="station-list">
+      <h2>Stations</h2>
+      <ul>
+        <li
+          data-url="station1.mpd"
+          role="button"
+          tabindex="0"
+          aria-label="Station 1"
+        >
+          Station 1
+        </li>
+        <li
+          data-url="station2.mpd"
+          role="button"
+          tabindex="0"
+          aria-label="Station 2"
+        >
+          Station 2
+        </li>
+        <li
+          data-url="station3.mpd"
+          role="button"
+          tabindex="0"
+          aria-label="Station 3"
+        >
+          Station 3
+        </li>
+      </ul>
+    </div>
+
+    <div id="recent-tracks">
+      <h2>Recent Tracks</h2>
+      <ul>
+        <li>Track 1</li>
+        <li>Track 2</li>
+        <li>Track 3</li>
+      </ul>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/dashjs/dist/dash.all.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const audio = document.getElementById("player");
+        const player = dashjs.MediaPlayer().create();
+        player.initialize(audio, "", true);
+
+        const backgroundImage = document.getElementById("background-image");
+        const playerTitle = document.getElementById("player-title");
+        const playerDescription = document.getElementById("player-description");
+        const skipBack = document.getElementById("skip-back");
+        const skipForward = document.getElementById("skip-forward");
+        const liveEdgeButton = document.getElementById("live-edge-button");
+        const stationList = document.getElementById("station-list");
+        const recentTracks = document.getElementById("recent-tracks");
+
+        const stations = {
+          "station1.mpd": {
+            title: "Station 1",
+            description: "Description 1",
+            image: "station1.jpg",
+          },
+          "station2.mpd": {
+            title: "Station 2",
+            description: "Description 2",
+            image: "station2.jpg",
+          },
+          "station3.mpd": {
+            title: "Station 3",
+            description: "Description 3",
+            image: "station3.jpg",
+          },
+        };
+
+        function loadStation(url) {
+          player.attachSource(url);
+          backgroundImage.src = stations[url].image;
+          playerTitle.textContent = stations[url].title;
+          playerDescription.textContent = stations[url].description;
+
+          // Example of live edge button visibility.
+          if (url === "station1.mpd") {
+            liveEdgeButton.style.display = "block";
+          } else {
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
