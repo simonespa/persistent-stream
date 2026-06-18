@@ -12,6 +12,6 @@
   "description": "",
   "dependencies": {
     "express": "^5.1.0",
-    "ws": "^8.18.2"
+    "ws": "^8.20.1"
   }
 }
